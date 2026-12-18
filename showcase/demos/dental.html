@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumen Dental Studio · sample site by Soumay Chugh</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0c3530;--teal:#0d6b5f;--mint:#e6f6f1;--mint2:#f4fbf8;--line:#d5ebe4;--muted:#557a74;--coral:#ff8a6b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.w{width:min(1140px,92vw);margin:0 auto}
+.serif{font-family:Fraunces,Georgia,serif}
+.sample{background:#0b0d17;color:#e7e9ff;font-size:13px;text-align:center;padding:9px 12px;font-family:system-ui,sans-serif}
+.sample b{color:#c6ff5e}.sample a{text-decoration:underline;margin-left:8px;color:#c6ff5e}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+.brand i{width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#7fe0c9,var(--teal));display:block}
+.brand small{display:block;font-size:11px;color:var(--muted);font-weight:500;letter-spacing:.08em;text-transform:uppercase;line-height:1}
+nav{display:flex;gap:28px;font-size:14.5px;font-weight:600;color:var(--muted)}
+nav a:hover{color:var(--teal)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:700;font-size:15px;border:0;cursor:pointer;font-family:inherit;transition:.25s}
+.btn-t{background:var(--teal);color:#fff}.btn-t:hover{background:#0a564c;transform:translateY(-1px)}
+.btn-o{border:1.5px solid var(--line);background:#fff}.btn-o:hover{border-color:var(--teal)}
+.hero{background:linear-gradient(170deg,var(--mint2),var(--mint));padding:70px 0 90px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;width:620px;height:620px;border-radius:50%;right:-180px;top:-200px;background:radial-gradient(circle,#c8eee2,transparent 70%)}
+.hero .w{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;position:relative;z-index:2}
+.pill{display:inline-flex;gap:8px;align-items:center;padding:7px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--teal)}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:#2ecc8f}
+h1{font-family:Fraunces,serif;font-weight:400;font-size:clamp(42px,5.5vw,70px);line-height:1.02;letter-spacing:-.02em;margin:22px 0 20px}
+h1 em{color:var(--teal)}
+.hero p.l{font-size:18px;color:var(--muted);max-width:520px}
+.hero .row{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.perks{display:flex;gap:22px;margin-top:34px;flex-wrap:wrap;font-size:14px;font-weight:600}
+.perks span{display:flex;gap:8px;align-items:center}
+.perks span::before{content:"✓";width:22px;height:22px;border-radius:50%;background:#fff;color:var(--teal);display:grid;place-items:center;font-size:12px;border:1px solid var(--line)}
+.book{background:#fff;border-radius:28px;padding:28px;box-shadow:0 40px 80px -40px rgba(13,107,95,.45),0 0 0 1px var(--line)}
+.book h3{font-family:Fraunces,serif;font-weight:600;font-size:24px}
+.book .s{color:var(--muted);font-size:14px;margin-bottom:18px}
+.lbl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px}
+select{width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);font-family:inherit;font-size:15px;color:var(--ink);background:#fff}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.day,.slot{border:1.5px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;font-family:inherit;transition:.2s;color:var(--ink)}
+.day{padding:10px 4px;text-align:center}
+.day small{display:block;font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase}
+.day b{font-size:19px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slot{padding:10px;font-weight:600;font-size:14px}
+.day:hover,.slot:hover{border-color:var(--teal)}
+.day.on,.slot.on{background:var(--teal);color:#fff;border-color:var(--teal)}.day.on small{color:#cdeee6}
+.slot[disabled]{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.book .btn{width:100%;justify-content:center;margin-top:20px}
+.done{display:none;text-align:center;padding:30px 10px}
+.done .ok{width:70px;height:70px;border-radius:50%;background:var(--mint);color:var(--teal);display:grid;place-items:center;font-size:32px;margin:0 auto 14px}
+section{padding:90px 0}
+.k{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+h2{font-family:Fraunces,serif;font-weight:400;font-size:clamp(32px,4vw,50px);line-height:1.08;letter-spacing:-.02em;margin-top:10px;max-width:700px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.svc{padding:28px;border-radius:24px;border:1px solid var(--line);background:#fff;transition:.3s}
+.svc:hover{transform:translateY(-4px);box-shadow:0 24px 50px -30px rgba(13,107,95,.5)}
+.svc .i{width:50px;height:50px;border-radius:16px;background:var(--mint);display:grid;place-items:center;font-size:24px}
+.svc h3{font-size:19px;margin:16px 0 6px}
+.svc p{color:var(--muted);font-size:14.5px}
+.svc .p{margin-top:14px;font-weight:700;color:var(--teal);font-size:14px}
+.band{background:var(--ink);color:#e9f6f2;border-radius:32px;padding:56px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.band h2{color:#fff;margin:0}
+.band p{color:#a9cfc6;margin-top:14px}
+.band ul{list-style:none;display:grid;gap:14px}
+.band li{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+.band li::before{content:"";flex:none;width:10px;height:10px;margin-top:8px;border-radius:50%;background:#7fe0c9}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.ph{aspect-ratio:4/5;border-radius:24px;background:linear-gradient(160deg,var(--mint),#cdeae2);display:grid;place-items:center;text-align:center;color:var(--muted);font-size:14px;border:1.5px dashed #b6ddd2;padding:20px}
+.ph b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.rev{margin-top:44px;border:1.5px dashed #b6ddd2;border-radius:24px;padding:36px;text-align:center;color:var(--muted);background:var(--mint2)}
+.rev b{color:var(--ink);display:block;font-size:18px;margin-bottom:6px}
+.faq{max-width:760px;margin-top:40px}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";font-size:24px;color:var(--teal);line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:10px}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}
+.map{border-radius:24px;min-height:280px;background:linear-gradient(0deg,rgba(13,107,95,.06),rgba(13,107,95,.06)),repeating-linear-gradient(0deg,#e4f1ed 0 1px,transparent 1px 40px),repeating-linear-gradient(90deg,#e4f1ed 0 1px,transparent 1px 40px),#f5fbf9;position:relative;border:1px solid var(--line)}
+.map::after{content:"📍";position:absolute;left:50%;top:45%;font-size:40px;transform:translate(-50%,-50%)}
+.hours{border-radius:24px;border:1px solid var(--line);padding:30px}
+.hours div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.hours span{color:var(--muted)}
+footer{background:var(--ink);color:#a9cfc6;padding:40px 0;font-size:14px;margin-top:40px}
+footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.fab{position:fixed;right:18px;bottom:18px;z-index:30;background:var(--coral);color:#fff;padding:14px 20px;border-radius:999px;font-weight:700;box-shadow:0 14px 30px -10px rgba(255,138,107,.8);display:flex;gap:8px;align-items:center}
+@media(max-width:900px){nav{display:none}.hero .w,.band,.visit{grid-template-columns:1fr}.grid,.team{grid-template-columns:1fr 1fr}.band{padding:34px}}
+@media(max-width:560px){.grid,.team{grid-template-columns:1fr}.days{grid-template-columns:repeat(5,1fr);gap:5px}header .btn{display:none}}
+</style>
+</head>
+<body>
+<div class="sample"><b>Sample site</b> · Lumen Dental Studio is a made-up clinic, designed by Soumay Chugh to show what's possible.<a href="../index.html#demos" target="_top">Back to portfolio</a></div>
+<header><div class="w">
+  <a href="#" class="brand"><i></i><span>Lumen Dental<small>Studio</small></span></a>
+  <nav><a href="#treatments">Treatments</a><a href="#new">New patients</a><a href="#team">Team</a><a href="#visit">Visit</a></nav>
+  <a href="#book" class="btn btn-t">Book a visit</a>
+</div></header>
+
+<section class="hero" id="book"><div class="w">
+  <div>
+    <span class="pill">Accepting new patients</span>
+    <h1>Gentle dentistry, <em>booked in 30 seconds.</em></h1>
+    <p class="l">Check-ups, whitening, implants and same-day emergency care, in a calm studio that runs on time. Choose a slot and we'll confirm by text.</p>
+    <div class="row"><a href="#book" class="btn btn-t">Book online</a><a href="#treatments" class="btn btn-o">See treatments</a></div>
+    <div class="perks"><span>Evening slots</span><span>Payment plans</span><span>Nervous patients welcome</span></div>
+  </div>
+  <div class="book">
+    <div id="form">
+      <h3>Book your visit</h3>
+      <div class="s">Takes about 30 seconds</div>
+      <div class="lbl">Treatment</div>
+      <select id="svc"><option>Check-up and clean</option><option>Teeth whitening consult</option><option>Implant consult</option><option>Emergency appointment</option><option>Invisible aligners consult</option></select>
+      <div class="lbl">Day</div>
+      <div class="days" id="days"></div>
+      <div class="lbl">Time</div>
+      <div class="slots" id="slots"></div>
+      <button class="btn btn-t" id="go">Request appointment</button>
+    </div>
+    <div class="done" id="done"><div class="ok">✓</div><h3>Request sent</h3><p style="color:var(--muted);margin-top:8px" id="sum"></p><p style="color:var(--muted);font-size:13px;margin-top:14px">This is a demo, so nothing was booked. On a real site, the clinic gets this request by email straight away.</p><button class="btn btn-o" style="margin-top:16px" onclick="reset()">Try again</button></div>
+  </div>
+</div></section>
+
+<section id="treatments"><div class="w">
+  <div class="k">Treatments</div>
+  <h2>Everything your smile needs, under one roof.</h2>
+  <div class="grid">
+    <div class="svc"><div class="i">🪥</div><h3>Check-up and clean</h3><p>A full exam, X-rays when needed, and a gentle professional clean.</p><div class="p">From $89 · sample price</div></div>
+    <div class="svc"><div class="i">✨</div><h3>Teeth whitening</h3><p>In-studio or take-home whitening, with a shade check before you start.</p><div class="p">From $249 · sample price</div></div>
+    <div class="svc"><div class="i">🦷</div><h3>Dental implants</h3><p>Permanent replacements for missing teeth, planned with 3D scans.</p><div class="p">Free consultation</div></div>
+    <div class="svc"><div class="i">😁</div><h3>Invisible aligners</h3><p>Clear aligners to straighten teeth, with a preview of your result.</p><div class="p">Monthly plans available</div></div>
+    <div class="svc"><div class="i">🚑</div><h3>Emergency care</h3><p>Same-day appointments for pain, swelling or a broken tooth.</p><div class="p">Call for same-day slots</div></div>
+    <div class="svc"><div class="i">👶</div><h3>Children's dentistry</h3><p>Friendly first visits that help kids feel at ease in the chair.</p><div class="p">From $59 · sample price</div></div>
+  </div>
+</div></section>
+
+<section id="new" style="padding-top:0"><div class="w">
+  <div class="band">
+    <div><div class="k" style="color:#7fe0c9">New patients</div><h2>Your first visit, made easy.</h2><p>Fill in your forms online before you arrive, and we'll have everything ready.</p><a href="#book" class="btn btn-t" style="margin-top:24px;background:#7fe0c9;color:var(--ink)">Book first visit</a></div>
+    <ul><li>Online forms, so there's no clipboard in the waiting room</li><li>A clear treatment plan with prices before any work starts</li><li>Text reminders the day before your appointment</li><li>Card, insurance and monthly payment options</li></ul>
+  </div>
+</div></section>
+
+<section id="team" style="padding-top:0"><div class="w">
+  <div class="k">Team</div>
+  <h2>The people who'll look after you.</h2>
+  <div class="team">
+    <div class="ph"><div><b>Your lead dentist</b>Your photo and short bio go here</div></div>
+    <div class="ph"><div><b>Your hygienist</b>Your photo and short bio go here</div></div>
+    <div class="ph"><div><b>Your front desk</b>Your photo and short bio go here</div></div>
+  </div>
+  <div class="rev"><b>Your Google reviews appear here</b>On a real site, this section shows the clinic's own reviews, pulled from its Google profile.</div>
+</div></section>
+
+<section style="padding-top:0"><div class="w">
+  <div class="k">Questions</div>
+  <h2>Before you visit.</h2>
+  <div class="faq">
+    <details open><summary>Do you take my insurance?</summary><p>We list the plans we accept here, and the front desk can check your cover before your visit.</p></details>
+    <details><summary>What if I'm nervous about the dentist?</summary><p>Tell us when you book. We'll explain each step and you can ask to pause at any time.</p></details>
+    <details><summary>Can I get seen today?</summary><p>We keep emergency slots every day. Call us and we'll find the earliest one.</p></details>
+    <details><summary>Do you offer payment plans?</summary><p>Yes, for larger treatments like implants and aligners. We'll go through the options with you.</p></details>
+  </div>
+</div></section>
+
+<section id="visit" style="padding-top:0"><div class="w">
+  <div class="k">Visit</div>
+  <h2>Easy to find, easy to park.</h2>
+  <div class="visit">
+    <div class="map"></div>
+    <div class="hours"><h3 style="margin-bottom:10px">Opening hours</h3>
+      <div><span>Mon – Thu</span><b>8:00 AM – 7:00 PM</b></div><div><span>Friday</span><b>8:00 AM – 5:00 PM</b></div><div><span>Saturday</span><b>9:00 AM – 2:00 PM</b></div><div><span>Sunday</span><b>Emergencies only</b></div>
+      <a href="#book" class="btn btn-t" style="margin-top:20px">Book a visit</a></div>
+  </div>
+</div></section>
+
+<footer><div class="w"><span>Lumen Dental Studio · sample site · fictional business</span><span>Designed and built by Soumay Chugh</span></div></footer>
+<a href="#book" class="fab">📞 Emergency? Call now</a>
+
+<script>
+const daysEl=document.getElementById('days'),slotsEl=document.getElementById('slots');
+const times=['9:00','10:30','11:15','1:30','3:00','4:45'];let sd=null,st=null;
+function build(){daysEl.innerHTML='';let d=new Date(),n=0;
+  while(n<5){d.setDate(d.getDate()+1);if(d.getDay()===0)continue;const b=document.createElement('button');b.className='day';
+    const dd=new Date(d);b.innerHTML=`<small>${dd.toLocaleDateString('en-US',{weekday:'short'})}</small><b>${dd.getDate()}</b>`;
+    b.onclick=()=>{sd=dd;[...daysEl.children].forEach(c=>c.classList.remove('on'));b.classList.add('on');slots(dd)};daysEl.appendChild(b);if(n===0){b.click()}n++;}}
+function slots(dd){slotsEl.innerHTML='';st=null;times.forEach((t,i)=>{const b=document.createElement('button');b.className='slot';b.textContent=t+(i<3?' AM':' PM');
+  if((dd.getDate()+i)%4===0)b.disabled=true;b.onclick=()=>{st=b.textContent;[...slotsEl.children].forEach(c=>c.classList.remove('on'));b.classList.add('on')};slotsEl.appendChild(b)})}
+document.getElementById('go').onclick=()=>{if(!st){slotsEl.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:300});return}
+  document.getElementById('sum').textContent=`${document.getElementById('svc').value} on ${sd.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})} at ${st}.`;
+  document.getElementById('form').style.display='none';document.getElementById('done').style.display='block'};
+function reset(){document.getElementById('form').style.display='block';document.getElementById('done').style.display='none'}
+build();
+</script>
+</body>
+</html>

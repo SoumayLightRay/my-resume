@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbor &amp; Oak Realty · sample site by Soumay Chugh</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e1311;--bg2:#151c19;--card:#18201c;--line:#26302b;--gold:#d4b06a;--cream:#f1e9d8;--muted:#98a59d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.w{width:min(1180px,92vw);margin:0 auto}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+.sample{background:#c6ff5e;color:#0b0d17;font-size:13px;text-align:center;padding:9px 12px;font-weight:600}
+.sample a{text-decoration:underline;margin-left:8px}
+header{position:sticky;top:0;z-index:20;background:rgba(14,19,17,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.brand{font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:600;letter-spacing:.02em}
+.brand span{color:var(--gold);font-style:italic}
+nav{display:flex;gap:30px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+nav a:hover{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;font-weight:600;font-size:14px;letter-spacing:.04em;border:0;cursor:pointer;font-family:inherit;transition:.25s;border-radius:4px}
+.btn-g{background:var(--gold);color:#14110a}.btn-g:hover{background:#e2c283}
+.btn-l{border:1px solid var(--line);color:var(--cream);background:transparent}.btn-l:hover{border-color:var(--gold)}
+.hero{position:relative;min-height:640px;display:flex;align-items:flex-end;padding-bottom:70px;overflow:hidden}
+.hero .bg{position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(14,19,17,.1),rgba(14,19,17,.95) 92%),
+  radial-gradient(60% 50% at 70% 30%,rgba(212,176,106,.35),transparent 70%),
+  linear-gradient(160deg,#2c3b35,#0e1311)}
+.hero svg.sky{position:absolute;right:0;bottom:120px;width:70%;max-width:820px;opacity:.9}
+.hero .w{position:relative;z-index:2}
+.hero small{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(48px,7vw,100px);line-height:.95;letter-spacing:-.01em;margin:16px 0 30px;max-width:780px}
+h1 em{color:var(--gold)}
+.search{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr auto;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;max-width:980px}
+.search label{background:var(--bg2);padding:14px 18px;display:flex;flex-direction:column;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.search select{background:transparent;border:0;color:var(--cream);font-family:inherit;font-size:15px;margin-top:4px;outline:none;-webkit-appearance:none;cursor:pointer}
+.search select option{background:var(--bg2)}
+.search .btn{border-radius:0;padding:0 30px}
+section{padding:90px 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.k{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(36px,4.5vw,58px);line-height:1.05;margin-top:10px}
+.count{color:var(--muted);font-size:14px}
+.list{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;transition:transform .35s,border-color .35s;cursor:pointer}
+.card:hover{transform:translateY(-5px);border-color:#3b4740}
+.img{height:230px;position:relative;overflow:hidden}
+.img svg{width:100%;height:100%;transition:transform .6s}
+.card:hover .img svg{transform:scale(1.05)}
+.badge{position:absolute;top:14px;left:14px;background:rgba(14,19,17,.75);backdrop-filter:blur(6px);padding:5px 10px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;border-radius:3px}
+.fav{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;background:rgba(14,19,17,.7);display:grid;place-items:center;border:0;color:var(--cream);cursor:pointer;font-size:16px}
+.fav.on{color:#ff6b81}
+.card .b{padding:20px}
+.price{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:600;color:var(--gold)}
+.addr{font-size:15px;margin-top:2px}
+.area{color:var(--muted);font-size:13px}
+.specs{display:flex;gap:16px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.specs b{color:var(--cream)}
+.empty{grid-column:1/-1;text-align:center;padding:60px;color:var(--muted);border:1px dashed var(--line);border-radius:8px}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:34px}
+.rng{margin-bottom:22px}
+.rng div{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:8px}
+.rng div b{color:var(--cream);font-size:15px}
+input[type=range]{width:100%;accent-color:var(--gold)}
+.out{text-align:center;padding:26px;border-radius:8px;background:linear-gradient(160deg,rgba(212,176,106,.15),transparent);border:1px solid rgba(212,176,106,.3)}
+.out .v{font-family:"Cormorant Garamond",serif;font-size:56px;color:var(--gold);line-height:1}
+.out small{color:var(--muted);font-size:13px}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:40px}
+.why div{background:var(--bg);padding:34px}
+.why .n{font-family:"Cormorant Garamond",serif;font-size:44px;color:var(--gold)}
+.why p{color:var(--muted);font-size:14.5px}
+.modal{position:fixed;inset:0;background:rgba(5,8,7,.75);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.modal.on{display:flex}
+.mbox{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:32px;width:min(460px,100%)}
+.mbox h3{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:500}
+.mbox p{color:var(--muted);font-size:14px}
+.mbox input{width:100%;margin-top:12px;padding:13px 14px;background:var(--bg);border:1px solid var(--line);border-radius:4px;color:var(--cream);font-family:inherit;font-size:15px}
+.mbox .row{display:flex;gap:10px;margin-top:18px}
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-size:13px}
+footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+@media(max-width:900px){nav{display:none}.search{grid-template-columns:1fr 1fr}.search .btn{grid-column:span 2;padding:16px}.list{grid-template-columns:1fr 1fr}.calc{grid-template-columns:1fr}.why{grid-template-columns:1fr}}
+@media(max-width:560px){.list{grid-template-columns:1fr}header .btn{display:none}.hero{min-height:560px}}
+</style>
+</head>
+<body>
+<div class="sample">Sample site · Harbor &amp; Oak Realty is a made-up agency with made-up listings, designed by Soumay Chugh.<a href="../index.html#demos" target="_top">Back to portfolio</a></div>
+<header><div class="w">
+  <a href="#" class="brand">Harbor <span>&amp;</span> Oak</a>
+  <nav><a href="#homes">Buy</a><a href="#calc">Mortgage</a><a href="#why">Sell</a><a href="#why">About</a></nav>
+  <button class="btn btn-g" onclick="openM('a free valuation')">Free valuation</button>
+</div></header>
+
+<section class="hero" style="padding-top:0">
+  <div class="bg"></div>
+  <svg class="sky" viewBox="0 0 800 300" fill="none" aria-hidden="true">
+    <g opacity=".5" fill="#0e1311">
+      <rect x="40" y="150" width="90" height="150"/><rect x="140" y="110" width="70" height="190"/><rect x="560" y="130" width="80" height="170"/><rect x="650" y="90" width="110" height="210"/>
+    </g>
+    <path d="M240 300V170l120-80 120 80v130z" fill="#1b2420"/><path d="M228 176 360 86l132 90" stroke="#d4b06a" stroke-width="3"/>
+    <rect x="290" y="190" width="40" height="40" fill="#d4b06a" opacity=".85"/><rect x="390" y="190" width="40" height="40" fill="#d4b06a" opacity=".6"/><rect x="340" y="240" width="40" height="60" fill="#0e1311"/>
+  </svg>
+  <div class="w">
+    <small>Homes in Sample City and nearby towns</small>
+    <h1>Find the home <em>that fits</em> your life.</h1>
+    <div class="search">
+      <label>Area<select id="fArea"><option value="">Any area</option><option>Riverside</option><option>Old Town</option><option>Hillcrest</option><option>Harbor Point</option></select></label>
+      <label>Type<select id="fType"><option value="">Any type</option><option>House</option><option>Apartment</option><option>Townhouse</option></select></label>
+      <label>Bedrooms<select id="fBeds"><option value="0">Any</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></label>
+      <label>Max price<select id="fMax"><option value="99999999">No limit</option><option value="400000">$400k</option><option value="600000">$600k</option><option value="900000">$900k</option></select></label>
+      <button class="btn btn-g" onclick="document.getElementById('homes').scrollIntoView({behavior:'smooth'})">Search</button>
+    </div>
+  </div>
+</section>
+
+<section id="homes"><div class="w">
+  <div class="head"><div><div class="k">Featured listings</div><h2>Homes available now</h2></div><div class="count" id="count"></div></div>
+  <div class="list" id="list"></div>
+</div></section>
+
+<section id="calc" style="padding-top:0"><div class="w calc">
+  <div><div class="k">Mortgage calculator</div><h2>What would you pay each month?</h2><p style="color:var(--muted);margin-top:14px;max-width:440px">Move the sliders to see a rough monthly payment. Buyers get an answer before they call, so the enquiries you get are serious ones.</p></div>
+  <div class="panel">
+    <div class="rng"><div><span>Home price</span><b id="vP"></b></div><input type="range" id="rP" min="150000" max="1500000" step="10000" value="550000"></div>
+    <div class="rng"><div><span>Deposit</span><b id="vD"></b></div><input type="range" id="rD" min="5" max="50" value="20"></div>
+    <div class="rng"><div><span>Interest rate</span><b id="vR"></b></div><input type="range" id="rR" min="2" max="10" step=".1" value="6.4"></div>
+    <div class="rng"><div><span>Term</span><b id="vT"></b></div><input type="range" id="rT" min="10" max="30" step="5" value="30"></div>
+    <div class="out"><div class="v" id="pay"></div><small>Estimated monthly payment, for illustration only</small></div>
+  </div>
+</div></section>
+
+<section id="why" style="padding-top:0"><div class="w">
+  <div class="k">Selling with us</div><h2>Thinking of selling?</h2>
+  <div class="why">
+    <div><div class="n">01</div><h3>Free valuation</h3><p>Book a visit online and get a written price estimate for your home.</p></div>
+    <div><div class="n">02</div><h3>Photos that sell</h3><p>Professional photos, floor plans and a listing page buyers can share.</p></div>
+    <div><div class="n">03</div><h3>Viewings, handled</h3><p>Buyers book viewings online, and you see every request in one place.</p></div>
+  </div>
+  <div style="margin-top:30px"><button class="btn btn-g" onclick="openM('a free valuation')">Book a free valuation</button></div>
+</div></section>
+
+<footer><div class="w"><span>Harbor &amp; Oak Realty · sample site · fictional agency and listings</span><span>Designed and built by Soumay Chugh</span></div></footer>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeM()"><div class="mbox" id="mbox"></div></div>
+
+<script>
+const homes=[
+ {a:"14 Willow Lane",ar:"Riverside",t:"House",bd:4,ba:3,sq:2450,p:845000,tag:"New",c:["#c9a467","#6f8f7d","#2f4a3f"]},
+ {a:"Unit 9, The Quay",ar:"Harbor Point",t:"Apartment",bd:2,ba:2,sq:1080,p:495000,tag:"Sea view",c:["#9fb7c9","#58707e","#2b3940"]},
+ {a:"3 Chapel Row",ar:"Old Town",t:"Townhouse",bd:3,ba:2,sq:1620,p:612000,tag:"Open house Sat",c:["#e3c9a0","#a07d5a","#4a3524"]},
+ {a:"88 Summit Drive",ar:"Hillcrest",t:"House",bd:5,ba:4,sq:3300,p:1150000,tag:"Garden",c:["#b8c99a","#6b8050","#2f3d22"]},
+ {a:"21 Mill Street",ar:"Old Town",t:"Apartment",bd:1,ba:1,sq:640,p:289000,tag:"First home",c:["#d9b8b0","#8d6a63","#3d2b28"]},
+ {a:"7 Ferry Road",ar:"Riverside",t:"Townhouse",bd:3,ba:3,sq:1780,p:574000,tag:"Price cut",c:["#c6b6e0","#7a6a9a","#2f2842"]}
+];
+const fmt=n=>'$'+n.toLocaleString('en-US');
+function art(c,i){const sh=i%3;return `<svg viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><rect width="400" height="230" fill="url(#g${i})"/><circle cx="${300-sh*60}" cy="60" r="28" fill="#fff" opacity=".35"/>
+${sh===1?`<rect x="120" y="40" width="160" height="190" fill="${c[2]}"/>${[0,1,2,3].map(r=>[0,1,2].map(k=>`<rect x="${136+k*48}" y="${56+r*42}" width="30" height="24" fill="#f1e9d8" opacity="${.35+((r+k)%2)*.4}"/>`).join('')).join('')}`
+:`<path d="M90 230V120l110-70 110 70v110z" fill="${c[2]}"/><path d="M78 126 200 46l122 80" stroke="#f1e9d8" stroke-width="4" opacity=".7"/><rect x="130" y="140" width="40" height="36" fill="#f1e9d8" opacity=".75"/><rect x="230" y="140" width="40" height="36" fill="#f1e9d8" opacity=".5"/><rect x="182" y="180" width="36" height="50" fill="#0e1311" opacity=".7"/>`}
+<rect y="214" width="400" height="16" fill="${c[2]}" opacity=".6"/></svg>`}
+function render(){const A=fArea.value,T=fType.value,B=+fBeds.value,M=+fMax.value;
+ const r=homes.filter(h=>(!A||h.ar===A)&&(!T||h.t===T)&&h.bd>=B&&h.p<=M);
+ count.textContent=`${r.length} of ${homes.length} homes`;
+ list.innerHTML=r.length?r.map((h,i)=>`<div class="card" onclick="openM('a viewing of ${h.a}')"><div class="img">${art(h.c,homes.indexOf(h))}<span class="badge">${h.tag}</span><button class="fav" onclick="event.stopPropagation();this.classList.toggle('on')">♥</button></div><div class="b"><div class="price">${fmt(h.p)}</div><div class="addr">${h.a}</div><div class="area">${h.ar} · ${h.t}</div><div class="specs"><span><b>${h.bd}</b> beds</span><span><b>${h.ba}</b> baths</span><span><b>${h.sq.toLocaleString()}</b> sq ft</span></div></div></div>`).join('')
+ :'<div class="empty">No homes match these filters. Try a wider search.</div>'}
+['fArea','fType','fBeds','fMax'].forEach(id=>document.getElementById(id).addEventListener('change',render));render();
+function calc(){const P=+rP.value,D=+rD.value,R=+rR.value,T=+rT.value;vP.textContent=fmt(P);vD.textContent=D+'%';vR.textContent=R.toFixed(1)+'%';vT.textContent=T+' years';
+ const L=P*(1-D/100),m=R/1200,n=T*12,pay=L*m/(1-Math.pow(1+m,-n));document.getElementById('pay').textContent=fmt(Math.round(pay))}
+['rP','rD','rR','rT'].forEach(id=>document.getElementById(id).addEventListener('input',calc));calc();
+function openM(what){mbox.innerHTML=`<h3>Request ${what}</h3><p>Leave your details and the agent will get back to you.</p><input placeholder="Your name"><input placeholder="Email or phone"><div class="row"><button class="btn btn-g" onclick="sent()">Send request</button><button class="btn btn-l" onclick="closeM()">Cancel</button></div>`;modal.classList.add('on')}
+function sent(){mbox.innerHTML=`<h3>Request received</h3><p style="margin-top:8px">This is a demo, so nothing was sent. On a real site, the agent gets this request by email straight away.</p><div class="row"><button class="btn btn-g" onclick="closeM()">Close</button></div>`}
+function closeM(){modal.classList.remove('on')}
+</script>
+</body>
+</html>

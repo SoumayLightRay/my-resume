@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlowRight Plumbing · sample site by Soumay Chugh</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b2a6b;--navy2:#08204f;--blue:#1f5bd8;--orange:#ff7a1a;--sky:#eaf1ff;--line:#dbe5fa;--muted:#5a6b91;--ink:#0a1a3f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Archivo,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:70px}
+a{color:inherit;text-decoration:none}
+.w{width:min(1160px,92vw);margin:0 auto}
+.sample{background:#0b0d17;color:#e7e9ff;font-size:13px;text-align:center;padding:9px 12px}
+.sample b{color:#c6ff5e}.sample a{text-decoration:underline;margin-left:8px;color:#c6ff5e}
+.top{background:var(--orange);color:#fff;font-weight:700;font-size:14px;text-align:center;padding:8px}
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20}
+header .w{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;letter-spacing:-.02em}
+.brand i{width:38px;height:38px;border-radius:10px;background:var(--orange);display:grid;place-items:center;font-style:normal;font-size:20px}
+nav{display:flex;gap:26px;font-weight:600;font-size:15px;color:#b9c8ec}
+nav a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 24px;border-radius:12px;font-weight:800;font-size:16px;border:0;cursor:pointer;font-family:inherit;transition:.2s}
+.btn-o{background:var(--orange);color:#fff;box-shadow:0 10px 24px -10px rgba(255,122,26,.8)}.btn-o:hover{transform:translateY(-2px);background:#ff8a33}
+.btn-w{background:#fff;color:var(--navy)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.25)}
+.hero{background:radial-gradient(70% 90% at 90% 10%,#1f5bd8,transparent 60%),linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:70px 0 100px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1.5px,transparent 1.5px);background-size:26px 26px}
+.hero .w{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;position:relative}
+.live{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.1);padding:8px 14px;border-radius:999px;font-weight:600;font-size:14px}
+.live::before{content:"";width:10px;height:10px;border-radius:50%;background:#3ee07a;box-shadow:0 0 0 4px rgba(62,224,122,.25);animation:p 1.6s infinite}
+@keyframes p{50%{box-shadow:0 0 0 8px rgba(62,224,122,0)}}
+h1{font-size:clamp(42px,6vw,78px);line-height:.98;font-weight:900;letter-spacing:-.035em;margin:20px 0}
+h1 span{color:#ffb26b}
+.hero p.l{font-size:19px;color:#c4d2f3;max-width:520px}
+.hero .row{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.chips{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap}
+.chips span{padding:8px 14px;border-radius:10px;background:rgba(255,255,255,.08);font-size:14px;font-weight:600}
+.quote{background:#fff;color:var(--ink);border-radius:24px;padding:28px;box-shadow:0 40px 80px -30px rgba(0,0,0,.5)}
+.quote h3{font-size:24px;font-weight:900;letter-spacing:-.02em}
+.quote .s{color:var(--muted);font-size:14px}
+.lbl{font-size:13px;font-weight:700;color:var(--muted);margin:16px 0 8px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{padding:12px;border-radius:12px;border:2px solid var(--line);background:#fff;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;text-align:left;display:flex;gap:8px;align-items:center;color:var(--ink);transition:.15s}
+.opt:hover{border-color:var(--blue)}
+.opt.on{border-color:var(--orange);background:#fff4ec}
+.seg{display:flex;background:var(--sky);border-radius:12px;padding:4px}
+.seg button{flex:1;padding:10px;border:0;background:none;border-radius:9px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;color:var(--muted)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.est{margin-top:18px;border-radius:16px;background:var(--navy);color:#fff;padding:18px;display:flex;justify-content:space-between;align-items:center}
+.est small{color:#b9c8ec;font-size:12px;display:block}
+.est b{font-size:32px;font-weight:900;letter-spacing:-.02em}
+.quote .btn{width:100%;margin-top:14px}
+section{padding:90px 0}
+.k{color:var(--orange);font-weight:800;font-size:14px;letter-spacing:.1em;text-transform:uppercase}
+h2{font-size:clamp(32px,4.2vw,52px);font-weight:900;letter-spacing:-.03em;line-height:1.02;margin-top:8px;max-width:680px}
+.svcs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.svc{border:2px solid var(--line);border-radius:20px;padding:24px;transition:.25s}
+.svc:hover{border-color:var(--blue);transform:translateY(-4px)}
+.svc .i{font-size:30px}
+.svc h3{font-size:18px;margin:12px 0 4px}
+.svc p{color:var(--muted);font-size:14.5px}
+.area{background:var(--sky);border-radius:28px;padding:50px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.zip{display:flex;gap:10px;margin-top:20px}
+.zip input{flex:1;padding:16px;border-radius:12px;border:2px solid var(--line);font-family:inherit;font-size:17px;font-weight:600}
+.res{margin-top:14px;font-weight:700;min-height:26px}
+.mapd{aspect-ratio:1.3;border-radius:20px;background:#fff;position:relative;overflow:hidden;border:2px solid var(--line)}
+.mapd::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#eef3ff 0 2px,transparent 2px 46px),repeating-linear-gradient(90deg,#eef3ff 0 2px,transparent 2px 46px)}
+.mapd .r{position:absolute;left:50%;top:50%;width:70%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:rgba(31,91,216,.12);border:2px dashed var(--blue)}
+.mapd .v{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-size:24px;box-shadow:0 0 0 10px rgba(255,122,26,.2)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.st{padding:28px;border-radius:20px;background:var(--navy);color:#fff}
+.st b{font-size:46px;font-weight:900;color:var(--orange);line-height:1}
+.st h3{margin:10px 0 6px;font-size:19px}
+.st p{color:#b9c8ec;font-size:14.5px}
+.promise{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.promise div{padding:22px;border-radius:16px;border:2px solid var(--line);font-weight:700;display:flex;gap:10px;align-items:center}
+.promise div::before{content:"✓";flex:none;width:28px;height:28px;border-radius:50%;background:#e5f9ee;color:#16a34a;display:grid;place-items:center}
+footer{background:var(--navy2);color:#b9c8ec;padding:40px 0;font-size:14px}
+footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.callbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--orange);color:#fff;display:flex;justify-content:center;align-items:center;gap:14px;padding:14px;font-weight:800;font-size:17px;box-shadow:0 -10px 30px -10px rgba(0,0,0,.3)}
+.callbar span{background:rgba(255,255,255,.2);padding:4px 10px;border-radius:8px;font-size:13px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:14px 20px;border-radius:12px;font-weight:600;font-size:14px;opacity:0;transition:.3s;z-index:60;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media(max-width:900px){nav{display:none}.hero .w,.area{grid-template-columns:1fr}.svcs,.promise{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}.area{padding:30px}}
+@media(max-width:560px){.svcs,.promise{grid-template-columns:1fr}header .btn{display:none}}
+</style>
+</head>
+<body>
+<div class="sample"><b>Sample site</b> · FlowRight Plumbing is a made-up business with sample prices, designed by Soumay Chugh.<a href="../index.html#demos" target="_top">Back to portfolio</a></div>
+<div class="top">🚨 24/7 emergency plumbers · No call-out charge before 8 PM</div>
+<header><div class="w">
+  <a href="#" class="brand"><i>💧</i>FlowRight</a>
+  <nav><a href="#services">Services</a><a href="#quote">Prices</a><a href="#area">Areas</a><a href="#how">How it works</a></nav>
+  <a href="#" class="btn btn-o" onclick="toast();return false">📞 (555) 010-0199</a>
+</div></header>
+
+<section class="hero" id="quote"><div class="w">
+  <div>
+    <span class="live">2 plumbers available near you now</span>
+    <h1>Leak? Burst pipe? <span>We're on the way.</span></h1>
+    <p class="l">Fast, tidy and fairly priced plumbing and heating repairs. Get an instant price below, then book a time that suits you.</p>
+    <div class="row"><a href="#" class="btn btn-o" onclick="toast();return false">📞 Call now</a><a href="#services" class="btn btn-ghost">See services</a></div>
+    <div class="chips"><span>Licensed and insured</span><span>Upfront prices</span><span>Clean-up included</span></div>
+  </div>
+  <div class="quote">
+    <h3>Get an instant price</h3>
+    <div class="s">Pick the job and how soon you need us</div>
+    <div class="lbl">What do you need?</div>
+    <div class="opts" id="jobs"></div>
+    <div class="lbl">How soon?</div>
+    <div class="seg" id="when"><button data-m="1" class="on">This week</button><button data-m="1.25">Today</button><button data-m="1.6">Emergency</button></div>
+    <div class="est"><div><small>Estimated price</small><b id="price"></b></div><div style="text-align:right"><small>Typical time on site</small><b id="time" style="font-size:20px"></b></div></div>
+    <button class="btn btn-o" onclick="toast('Booking request sent. This is a demo, so nothing was booked. On a real site, the business gets it by text and email.')">Book this job</button>
+    <p style="font-size:12px;color:var(--muted);margin-top:10px;text-align:center">Sample prices for this demo. Your final price is confirmed before any work starts.</p>
+  </div>
+</div></section>
+
+<section id="services"><div class="w">
+  <div class="k">Services</div>
+  <h2>From a dripping tap to a full bathroom.</h2>
+  <div class="svcs">
+    <div class="svc"><div class="i">🚿</div><h3>Leaks and repairs</h3><p>Taps, pipes, toilets and showers fixed fast.</p></div>
+    <div class="svc"><div class="i">🔥</div><h3>Water heaters</h3><p>Repairs, servicing and same-day replacements.</p></div>
+    <div class="svc"><div class="i">🌀</div><h3>Blocked drains</h3><p>Camera inspection and high-pressure jetting.</p></div>
+    <div class="svc"><div class="i">🛁</div><h3>Bathroom installs</h3><p>New fittings, re-piping and full refits.</p></div>
+    <div class="svc"><div class="i">🧯</div><h3>Burst pipes</h3><p>Emergency shut-off and repair, day or night.</p></div>
+    <div class="svc"><div class="i">🌡️</div><h3>Heating</h3><p>Boilers and radiators serviced before winter.</p></div>
+    <div class="svc"><div class="i">🔍</div><h3>Leak detection</h3><p>Find hidden leaks without tearing up floors.</p></div>
+    <div class="svc"><div class="i">🏢</div><h3>Commercial</h3><p>Maintenance plans for shops and offices.</p></div>
+  </div>
+</div></section>
+
+<section id="area" style="padding-top:0"><div class="w">
+  <div class="area">
+    <div><div class="k">Service area</div><h2>Do we cover your street?</h2><p style="color:var(--muted);margin-top:12px">Type your ZIP code to check. Try 10001 or 90210.</p>
+      <div class="zip"><input id="zip" placeholder="ZIP code" maxlength="5" inputmode="numeric"><button class="btn btn-o" onclick="checkZip()">Check</button></div>
+      <div class="res" id="res"></div></div>
+    <div class="mapd"><div class="r"></div><div class="v">🚐</div></div>
+  </div>
+</div></section>
+
+<section id="how" style="padding-top:0"><div class="w">
+  <div class="k">How it works</div>
+  <h2>Booked in a minute. Fixed the same day.</h2>
+  <div class="steps">
+    <div class="st"><b>1</b><h3>Get your price</h3><p>Choose the job above and see a price range straight away.</p></div>
+    <div class="st"><b>2</b><h3>Pick a time</h3><p>Book online or call. We text you when the plumber is on the way.</p></div>
+    <div class="st"><b>3</b><h3>Job done</h3><p>Fixed, tested and cleaned up, with a written receipt.</p></div>
+  </div>
+  <div class="promise"><div>Price agreed before work</div><div>Arrival time texted</div><div>Work guaranteed</div><div>We clean up after</div></div>
+</div></section>
+
+<footer><div class="w"><span>FlowRight Plumbing · sample site · fictional business and phone number</span><span>Designed and built by Soumay Chugh</span></div></footer>
+<a href="#" class="callbar" onclick="toast();return false">📞 Tap to call a plumber <span>24/7</span></a>
+<div class="toast" id="toast"></div>
+
+<script>
+const jobs=[["💧","Leak repair",120,180,"1–2 hrs"],["🌀","Blocked drain",95,160,"1 hr"],["🔥","Water heater",350,900,"2–4 hrs"],["🚽","Toilet repair",90,150,"1 hr"],["🧯","Burst pipe",180,320,"2 hrs"],["🛠️","Something else",80,140,"Varies"]];
+let J=0,M=1;const je=document.getElementById('jobs');
+jobs.forEach((j,i)=>{const b=document.createElement('button');b.className='opt'+(i===0?' on':'');b.innerHTML=j[0]+' '+j[1];b.onclick=()=>{J=i;[...je.children].forEach(c=>c.classList.remove('on'));b.classList.add('on');upd()};je.appendChild(b)});
+document.querySelectorAll('#when button').forEach(b=>b.onclick=()=>{M=+b.dataset.m;document.querySelectorAll('#when button').forEach(x=>x.classList.remove('on'));b.classList.add('on');upd()});
+function r5(n){return Math.round(n/5)*5}
+function upd(){const j=jobs[J];document.getElementById('price').textContent=`$${r5(j[2]*M)}–$${r5(j[3]*M)}`;document.getElementById('time').textContent=j[4]}
+upd();
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg||'This is a demo phone number. On a real site, this button calls the business straight away.';t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),3600)}
+function checkZip(){const z=document.getElementById('zip').value.trim(),r=document.getElementById('res');
+ if(!/^\d{5}$/.test(z)){r.style.color='#c2410c';r.textContent='Please enter a 5-digit ZIP code.';return}
+ const ok=+z[4]%3!==2;r.style.color=ok?'#16a34a':'#c2410c';r.textContent=ok?`✓ Yes, we cover ${z}. A plumber could reach you today.`:`We don't cover ${z} yet. Leave your number and we'll suggest someone nearby.`}
+document.getElementById('zip').addEventListener('keydown',e=>{if(e.key==='Enter')checkZip()});
+</script>
+</body>
+</html>
